@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Personality Finder</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body {
+    font-family: Arial;
+    background: #f5f3ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 85%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 5px 30px #0002;
+}
+h1 { color: #7041e8; }
+input {
+    width: 90%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+button {
+    background: #7041e8;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    width: 100%;
+    margin-top: 15px;
+    cursor: pointer;
+}
+#result {
+    display: none;
+    background: #f1ebff;
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🔍 Personality Finder</h1>
+<p>Discover your personality 😂</p>
+
+<div id="form">
+<input id="name" placeholder="Enter your name">
+<input id="age" type="number" placeholder="Enter your age">
+<button onclick="findPersonality()">FIND MY PERSONALITY 🔥</button>
+</div>
+
+<p id="loading" style="display:none;">Analysing... 🤖</p>
+
+<div id="result">
+<h2 id="greeting"></h2>
+<p id="comment"></p>
+<button onclick="reset()">Try Again 🔄</button>
+</div>
+
+</div>
+
+<script>
+
+// CUSTOM NAME COMMENTS
+
+const nameRoasts = {
+
+"karthi": "anna neenga periya pulithi nga naa",
+
+"vikas": "vikas nee oru thevidya paiyen daa",
+
+"tharun": "gaajii naa gaajii unna maari yaarum illa daa",
+
+"thatchin": "hans manii da thatchin 24*7 botha daa enga aalu ommala hans manii daa"
+
+};
+
+function findPersonality() {
+
+let name = document.getElementById("name").value.trim();
+let age = document.getElementById("age").value;
+
+if (!name || !age || age < 1 || age > 120) {
+    alert("Enter your name and valid age!");
+    return;
+}
+
+let key = name.toLowerCase();
+
+if (!nameRoasts[key]) {
+    alert("Name not found! Only registered names allowed 😂");
+    return;
+}
+
+document.getElementById("form").style.display = "none";
+document.getElementById("loading").style.display = "block";
+
+setTimeout(() => {
+
+document.getElementById("loading").style.display = "none";
+document.getElementById("result").style.display = "block";
+
+document.getElementById("greeting").innerText = "Hey " + name + "! 😂";
+document.getElementById("comment").innerText = nameRoasts[key];
+
+}, 2000);
+
+}
+
+function reset() {
+document.getElementById("name").value = "";
+document.getElementById("age").value = "";
+document.getElementById("result").style.display = "none";
+document.getElementById("form").style.display = "block";
+}
+
+</script>
+
+</body>
+</html>
